@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="400dp"
+    android:viewportWidth="400" android:viewportHeight="400">
+    <!-- rays -->
+    <path android:strokeColor="#FF1B1B1B" android:strokeWidth="8" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M325,200 L375,200 M288.4,288.4 L323.7,323.7 M200,325 L200,375 M111.6,288.4 L76.3,323.7 M75,200 L25,200 M111.6,111.6 L76.3,76.3 M200,75 L200,25 M288.4,111.6 L323.7,76.3" />
+    <!-- face circle -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="6"
+        android:pathData="M200,110 C249.5,110 290,150.5 290,200 C290,249.5 249.5,290 200,290 C150.5,290 110,249.5 110,200 C110,150.5 150.5,110 200,110 Z" />
+    <!-- eyes -->
+    <path android:fillColor="#FF1B1B1B"
+        android:pathData="M165,168 C171.6,168 177,173.4 177,180 C177,186.6 171.6,192 165,192 C158.4,192 153,186.6 153,180 C153,173.4 158.4,168 165,168 Z" />
+    <path android:fillColor="#FF1B1B1B"
+        android:pathData="M235,168 C241.6,168 247,173.4 247,180 C247,186.6 241.6,192 235,192 C228.4,192 223,186.6 223,180 C223,173.4 228.4,168 235,168 Z" />
+    <!-- smile -->
+    <path android:strokeColor="#FF1B1B1B" android:strokeWidth="6" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M155,225 C175,255 225,255 245,225" />
+</vector>

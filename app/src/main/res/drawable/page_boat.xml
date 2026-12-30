@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="400dp"
+    android:viewportWidth="400" android:viewportHeight="400">
+    <!-- sun -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="5"
+        android:pathData="M335,32 C350.4,32 363,44.6 363,60 C363,75.4 350.4,88 335,88 C319.6,88 307,75.4 307,60 C307,44.6 319.6,32 335,32 Z" />
+    <!-- mast -->
+    <path android:strokeColor="#FF1B1B1B" android:strokeWidth="7" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M200,278 L200,70" />
+    <!-- flag -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="5"
+        android:pathData="M200,70 L252,86 L200,102 Z" />
+    <!-- sails -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="6"
+        android:pathData="M212,88 L212,258 L330,258 Z" />
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="6"
+        android:pathData="M188,110 L188,258 L85,258 Z" />
+    <!-- hull -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="6"
+        android:pathData="M55,278 L345,278 L300,342 L100,342 Z" />
+    <!-- waves -->
+    <path android:strokeColor="#FF1B1B1B" android:strokeWidth="6" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M30,368 C60,358 90,378 120,368 C150,358 180,378 210,368 C240,358 270,378 300,368 C330,358 360,378 385,368" />
+</vector>

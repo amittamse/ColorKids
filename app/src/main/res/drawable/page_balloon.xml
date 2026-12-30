@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="400dp"
+    android:viewportWidth="400" android:viewportHeight="400">
+    <!-- knot -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="5"
+        android:pathData="M186,338 L214,338 L208,360 L192,360 Z" />
+    <!-- balloon -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="6"
+        android:pathData="M200,35 C260,35 305,85 305,155 C305,230 250,290 200,330 C150,290 95,230 95,155 C95,85 140,35 200,35 Z" />
+    <!-- shine -->
+    <path android:strokeColor="#FF1B1B1B" android:strokeWidth="5" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M135,110 C128,130 128,150 133,170" />
+    <!-- string -->
+    <path android:strokeColor="#FF1B1B1B" android:strokeWidth="5" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M200,338 C190,355 210,370 200,388" />
+</vector>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="400dp"
+    android:viewportWidth="400" android:viewportHeight="400">
+    <!-- branch -->
+    <path android:strokeColor="#FF1B1B1B" android:strokeWidth="8" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M60,352 C160,340 260,360 350,348" />
+    <!-- tail (behind body) -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="6"
+        android:pathData="M300,215 L385,180 L372,245 Z" />
+    <!-- body -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="6"
+        android:pathData="M205,130 C265.5,130 315,172.6 315,225 C315,277.4 265.5,320 205,320 C144.5,320 95,277.4 95,225 C95,172.6 144.5,130 205,130 Z" />
+    <!-- head -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="6"
+        android:pathData="M140,62 C171.9,62 198,88.1 198,120 C198,151.9 171.9,178 140,178 C108.1,178 82,151.9 82,120 C82,88.1 108.1,62 140,62 Z" />
+    <!-- beak -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="5"
+        android:pathData="M84,112 L40,126 L84,142 Z" />
+    <!-- eye -->
+    <path android:fillColor="#FF1B1B1B"
+        android:pathData="M125,98 C130.5,98 135,102.5 135,108 C135,113.5 130.5,118 125,118 C119.5,118 115,113.5 115,108 C115,102.5 119.5,98 125,98 Z" />
+    <!-- wing -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="5"
+        android:pathData="M230,188 C260.3,188 285,206.8 285,230 C285,253.2 260.3,272 230,272 C199.7,272 175,253.2 175,230 C175,206.8 199.7,188 230,188 Z" />
+    <!-- legs -->
+    <path android:strokeColor="#FF1B1B1B" android:strokeWidth="6" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M175,318 L172,352 M235,318 L238,352" />
+</vector>

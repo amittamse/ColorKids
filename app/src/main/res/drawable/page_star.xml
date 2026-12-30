@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="400dp"
+    android:viewportWidth="400" android:viewportHeight="400">
+    <!-- star -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="7"
+        android:strokeLineJoin="round"
+        android:pathData="M200,40 L244,149 L362,157 L271,233 L300,348 L200,285 L100,348 L129,233 L38,157 L156,149 Z" />
+    <!-- inner circle for extra coloring fun -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF1B1B1B" android:strokeWidth="5"
+        android:pathData="M200,143 C223.2,143 242,161.8 242,185 C242,208.2 223.2,227 200,227 C176.8,227 158,208.2 158,185 C158,161.8 176.8,143 200,143 Z" />
+</vector>
