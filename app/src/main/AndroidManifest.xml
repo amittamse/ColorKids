@@ -27,6 +27,18 @@
             android:name=".GalleryActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".CategoryPickerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".TemplateGridActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".TutorialActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>

@@ -16,10 +16,11 @@ import android.widget.TextView
 /**
  * ColorKids — a coloring & drawing app for kids.
  *
- * Home screen offers three doors:
- *  1. Free Drawing      — a blank canvas to draw on.
- *  2. Coloring Pages    — pre-drawn line art the child can only color.
- *  3. My Art            — saved creations, stored locally on the phone.
+ * Home screen offers four doors:
+ *  1. Learn to Draw     — step-by-step "how to draw" tutorials, then color it.
+ *  2. Free Drawing      — a blank canvas to draw on.
+ *  3. Coloring Pages    — pre-drawn line art the child can only color.
+ *  4. My Art            — saved creations, stored locally on the phone.
  */
 class MainActivity : Activity() {
 
@@ -51,6 +52,10 @@ class MainActivity : Activity() {
         }, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT).also { it.bottomMargin = dp(56) })
+
+        val learnBtn = makeBigButton("✏️  Learn to Draw", "#5C6BC0")
+        learnBtn.setOnClickListener { startActivity(Intent(this, CategoryPickerActivity::class.java)) }
+        root.addView(learnBtn, buttonLp())
 
         val drawBtn = makeBigButton("🎨  Free Drawing", "#FF7043")
         drawBtn.setOnClickListener { startActivity(Intent(this, CanvasActivity::class.java)) }

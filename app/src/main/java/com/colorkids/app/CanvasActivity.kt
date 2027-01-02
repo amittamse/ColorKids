@@ -24,16 +24,19 @@ import java.util.Locale
 /**
  * The drawing / coloring screen.
  *
- * Opens in two modes:
- *  - "pageRes" extra == 0  -> blank canvas (Free Drawing)
- *  - "pageRes" extra != 0  -> pre-drawn line art shown underneath the paint
+ * Opens in three modes:
+ *  - no extras               -> blank canvas (Free Drawing)
+ *  - "pageRes" extra != 0    -> pre-drawn line art shown underneath the paint
  *    layer (Coloring Pages). Kids can only paint over it, not redraw the lines.
+ *  - "templateId" extra set  -> the finished "Learn to Draw" template line art
+ *    is rendered underneath the paint layer, so the child colors what they drew.
  */
 class CanvasActivity : Activity() {
 
     companion object {
         const val EXTRA_PAGE_RES = "pageRes"
         const val EXTRA_PAGE_NAME = "pageName"
+        const val EXTRA_TEMPLATE_ID = "templateId"
     }
 
     private lateinit var canvasView: CanvasView
@@ -55,7 +58,11 @@ class CanvasActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         val pageRes = intent.getIntExtra(EXTRA_PAGE_RES, 0)
+        val templateId = intent.getStringExtra(EXTRA_TEMPLATE_ID)
         val pageName = intent.getStringExtra(EXTRA_PAGE_NAME) ?: "Free Drawing"
+
+        // Load the template library once, up front, for template mode.
+        val template = templateId?.let { TemplateLibrary.load(this); TemplateLibrary.template(it) }
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -71,7 +78,7 @@ class CanvasActivity : Activity() {
         }
         val backBtn = iconButton("←") { finish() }
         val titleView = TextView(this).apply {
-            text = if (pageRes == 0) "🎨 Free Drawing" else "🖍️ $pageName"
+            text = if (pageRes == 0 && template == null) "🎨 Free Drawing" else "🖍️ $pageName"
             textSize = 20f
             setTypeface(Typeface.DEFAULT_BOLD)
             setTextColor(Color.parseColor("#5D4037"))
@@ -95,6 +102,7 @@ class CanvasActivity : Activity() {
         // ---- Canvas ----------------------------------------------------
         canvasView = CanvasView(this).apply {
             setPageDrawable(pageRes)
+            template?.let { setTemplateSteps(it.steps) }
             color = Color.parseColor("#FF1B1B1B")
             brushWidthPx = dp(14).toFloat()
         }

@@ -33,6 +33,7 @@ class CanvasView(context: Context) : View(context) {
     private var paintCanvas: Canvas? = null
     private var bgBitmap: Bitmap? = null
     private var bgRes: Int = 0
+    private var templateSteps: List<List<Shape>>? = null
 
     private var lastX = 0f
     private var lastY = 0f
@@ -61,6 +62,13 @@ class CanvasView(context: Context) : View(context) {
         invalidate()
     }
 
+    /** Locked line-art background built from a "Learn to Draw" template. */
+    fun setTemplateSteps(steps: List<List<Shape>>) {
+        templateSteps = steps
+        rebuildBackground()
+        invalidate()
+    }
+
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         if (w <= 0 || h <= 0) return
@@ -76,16 +84,33 @@ class CanvasView(context: Context) : View(context) {
     }
 
     private fun rebuildBackground() {
-        if (bgRes == 0 || width <= 0 || height <= 0) {
+        if ((bgRes == 0 && templateSteps == null) || width <= 0 || height <= 0) {
             bgBitmap = null
             return
         }
         val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
-        val drawable = context.getDrawable(bgRes)
-        if (drawable is VectorDrawable) {
-            drawable.setBounds(0, 0, width, height)
-            drawable.draw(canvas)
+        val steps = templateSteps
+        if (steps != null) {
+            val scale = (minOf(width, height) * 0.94f) / 1000f
+            canvas.save()
+            canvas.translate((width - 1000f * scale) / 2f, (height - 1000f * scale) / 2f)
+            canvas.scale(scale, scale)
+            val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeCap = Paint.Cap.ROUND
+                strokeJoin = Paint.Join.ROUND
+                color = Color.parseColor("#3E2723")
+                strokeWidth = maxOf(14f, 3f / scale)
+            }
+            for (step in steps) for (shape in step) shape.drawPartial(canvas, p, 1f)
+            canvas.restore()
+        } else {
+            val drawable = context.getDrawable(bgRes)
+            if (drawable is VectorDrawable) {
+                drawable.setBounds(0, 0, width, height)
+                drawable.draw(canvas)
+            }
         }
         bgBitmap = bmp
     }
